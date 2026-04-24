@@ -1,17 +1,17 @@
 # UST-pythonweb-hw-06
 
-Домашня робота №6 — PostgreSQL + SQLAlchemy + Alembic
+Домашня робота №6: PostgreSQL + SQLAlchemy + Alembic.
 
 ## Структура
 
 | Файл | Опис |
 |------|------|
-| `models.py` | SQLAlchemy моделі (Group, Teacher, Subject, Student, Grade) |
-| `database.py` | Підключення до БД, сесія |
+| `models.py` | SQLAlchemy моделі: `Group`, `Teacher`, `Subject`, `Student`, `Grade` |
+| `database.py` | Підключення до БД та сесія SQLAlchemy |
 | `migrations/` | Alembic міграції |
 | `seed.py` | Наповнення БД тестовими даними через Faker |
-| `my_select.py` | 10 запитів (+ 2 бонусних) |
-| `main.py` | CLI для CRUD операцій (argparse) |
+| `my_select.py` | 10 основних запитів і 2 бонусні |
+| `main.py` | CLI для CRUD операцій через argparse |
 
 ## Встановлення
 
@@ -19,7 +19,7 @@
 pip install -r requirements.txt
 ```
 
-Скопіювати `.env.example` → `.env` та вказати параметри підключення до БД.
+Скопіюйте `.env.example` у `.env` та вкажіть параметри підключення до PostgreSQL.
 
 ## Запуск
 
@@ -51,26 +51,24 @@ python main.py -a create -m Subject -n "Physics" --teacher_id 2
 
 | Функція | Опис |
 |---------|------|
-| `select_1` | Топ 5 студентів за середнім балом |
-| `select_2(subject_id)` | Студент з найвищим середнім балом з предмета |
-| `select_3(subject_id)` | Середній бал по групах з предмета |
-| `select_4` | Середній бал по всій таблиці оцінок |
+| `select_1()` | Топ 5 студентів за середнім балом |
+| `select_2(subject_id)` | Студент із найвищим середнім балом з предмета |
+| `select_3(subject_id)` | Середній бал у групах з предмета |
+| `select_4()` | Середній бал по всій таблиці оцінок |
 | `select_5(teacher_id)` | Курси певного викладача |
-| `select_6(group_id)` | Список студентів групи |
-| `select_7(group_id, subject_id)` | Оцінки групи з предмета |
-| `select_8(teacher_id)` | Середній бал викладача |
-| `select_9(student_id)` | Курси студента |
+| `select_6(group_id)` | Список студентів певної групи |
+| `select_7(group_id, subject_id)` | Оцінки студентів групи з предмета |
+| `select_8(teacher_id)` | Середній бал, який ставить викладач |
+| `select_9(student_id)` | Курси, які відвідує студент |
 | `select_10(student_id, teacher_id)` | Курси студента у певного викладача |
-| `select_11(teacher_id, student_id)` | ⭐ Середній бал викладача студенту |
-| `select_12(group_id, subject_id)` | ⭐ Оцінки групи з предмета на останньому занятті |
+| `select_11(teacher_id, student_id)` | Бонус: середній бал, який викладач ставить студенту |
+| `select_12(group_id, subject_id)` | Бонус: оцінки групи з предмета на останньому занятті |
 
 ## Тести
 
-Інтеграційні тести покривають усі 12 запитів (`test_queries.py`).  
-Вимога: БД запущена і заповнена (`seed.py`).
+Інтеграційні тести покривають усі 12 запитів (`test_queries.py`).
+Перед запуском потрібна запущена та заповнена БД.
 
 ```bash
 python -m pytest test_queries.py -v
 ```
-
-Результат: **30 passed**

@@ -11,7 +11,7 @@ load_dotenv()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import Base
-import models  # noqa: F401 — registers all models with Base.metadata
+import models  # noqa: F401 - registers all models with Base.metadata
 
 config = context.config
 

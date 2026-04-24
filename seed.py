@@ -37,7 +37,6 @@ def random_date(start_year: int = 2023, end_year: int = 2024) -> date:
 def seed() -> None:
     session = get_session()
     try:
-        # Groups
         groups = []
         for name in GROUP_NAMES:
             group = Group(name=name)
@@ -45,7 +44,6 @@ def seed() -> None:
             groups.append(group)
         session.flush()
 
-        # Teachers
         teachers = []
         for _ in range(NUM_TEACHERS):
             teacher = Teacher(name=fake.name())
@@ -53,7 +51,6 @@ def seed() -> None:
             teachers.append(teacher)
         session.flush()
 
-        # Subjects — assign one teacher each
         subjects = []
         for name in SUBJECT_NAMES:
             subject = Subject(name=name, teacher=random.choice(teachers))
@@ -61,7 +58,6 @@ def seed() -> None:
             subjects.append(subject)
         session.flush()
 
-        # Students
         students = []
         for _ in range(NUM_STUDENTS):
             student = Student(name=fake.name(), group=random.choice(groups))
@@ -69,9 +65,7 @@ def seed() -> None:
             students.append(student)
         session.flush()
 
-        # Grades — up to MAX_GRADES_PER_STUDENT per student across all subjects
         for student in students:
-            # Pick a random subset of subjects to grade (at least 1, at most all)
             graded_subjects = random.sample(subjects, k=random.randint(1, len(subjects)))
             grades_added = 0
             for subject in graded_subjects:
@@ -87,8 +81,10 @@ def seed() -> None:
                 grades_added += 1
 
         session.commit()
-        print(f"Seeded: {NUM_GROUPS} groups, {NUM_TEACHERS} teachers, "
-              f"{NUM_SUBJECTS} subjects, {NUM_STUDENTS} students.")
+        print(
+            f"Seeded: {NUM_GROUPS} groups, {NUM_TEACHERS} teachers, "
+            f"{NUM_SUBJECTS} subjects, {NUM_STUDENTS} students."
+        )
     except IntegrityError as e:
         session.rollback()
         print(f"Seed failed: {e}")
