@@ -63,3 +63,14 @@ python main.py -a create -m Subject -n "Physics" --teacher_id 2
 | `select_10(student_id, teacher_id)` | Курси студента у певного викладача |
 | `select_11(teacher_id, student_id)` | ⭐ Середній бал викладача студенту |
 | `select_12(group_id, subject_id)` | ⭐ Оцінки групи з предмета на останньому занятті |
+
+## Тести
+
+Інтеграційні тести покривають усі 12 запитів (`test_queries.py`).  
+Вимога: БД запущена і заповнена (`seed.py`).
+
+```bash
+python -m pytest test_queries.py -v
+```
+
+Результат: **30 passed**
